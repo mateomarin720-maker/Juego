@@ -1,6 +1,6 @@
 # Skills reutilizables
 
-**Punto de entrada:** para revisar un documento, empieza por `ruta-revision/`. Ejecuta `ruta-revision/scripts/ruta.py` y sigue el orden que indica `ruta-revision/SKILL.md`. Los demás skills se usan después.
+**Punto de entrada:** para revisar un documento, empieza por `ruta-revision/`. Ejecuta `ruta-revision/scripts/ruta.py`. La metodología de validación está en `ruta-revision/METODOLOGIA.md`. Los demás skills se usan después.
 
 Patrones y herramientas de trabajo reutilizables. No forman parte de ninguna aplicación: no se importan desde código ni se despliegan.
 

@@ -1,44 +1,36 @@
 ---
 name: ruta-revision
-description: Punto de entrada único para revisar un documento académico (.docx o texto): extrae el texto, corre el chequeo mecánico y la concordancia de citas, y entrega un informe en Markdown y HTML con los pasos siguientes. Usar cuando el usuario quiera revisar, analizar o visualizar un borrador sin decidir qué skill usar.
+description: Punto de entrada único para revisar un documento académico (.docx o texto) en el orden de METODOLOGIA.md: primero cifras y cálculos, luego estructura, forma y fondo, después normas APA y al final bibliografía. Entrega un informe en Markdown y HTML. Usar cuando el usuario quiera revisar, validar o analizar un borrador.
 ---
 
 # Ruta de revisión
 
-Esta es la ruta por defecto. Une los skills de la carpeta en un orden fijo. Los demás skills se usan después, cuando el informe lo indique.
+La ruta sigue la metodología de `METODOLOGIA.md`, en este orden fijo:
 
-## Orden
+1. **Cifras y cálculos.** Recalcular cambios, totales, identidades contables y parámetros. Ver `chequeo-consistencia-modelo`.
+2. **Estructura, forma y fondo.** Secciones, forma y referencias internas; luego si las conclusiones sostienen la evidencia. Ver `revision-documento-academico`.
+3. **Normas APA.** Formato de citas y DOI. Ver `formato-apa7`.
+4. **Bibliografía.** Concordancia entre citas y lista, y sentido de las citas clave. Ver `concordancia-bibliografia` y `verificacion-de-fuentes`.
 
-1. **Ejecutar la ruta** (un solo comando):
+No avanzar a la etapa siguiente con errores abiertos de la anterior sin anotarlos.
 
-   ```bash
-   python3 -I skills/ruta-revision/scripts/ruta.py DOCUMENTO.docx CARPETA_SALIDA
-   ```
+## Ejecutar
 
-   Genera `informe.md` (detalle), `informe.html` (resumen visual con barras por categoría) y `texto_extraido.txt`. No modifica el documento.
+```bash
+python3 -I skills/ruta-revision/scripts/ruta.py DOCUMENTO.docx CARPETA_SALIDA
+```
 
-2. **Leer el informe** en este orden: resumen, consistencia de referencias internas, citas sin entrada, años distintos, forma.
+Genera `informe.md` (en las cuatro etapas), `informe.html` (resumen con barras) y `texto_extraido.txt`. No modifica el documento.
 
-3. **Ampliar según el caso:**
-   - Verificar el sentido de las citas importantes: `verificacion-de-fuentes`.
-   - Dar formato APA a la bibliografía: `formato-apa7`.
-   - Revisar cifras y ecuaciones de un modelo: `chequeo-consistencia-modelo`.
-   - Redactar las observaciones finales con prioridades: `revision-documento-academico`.
-   - Si el documento es un PDF, convertirlo antes con `extraccion-texto-pdf` y pasar el texto a la ruta.
+## Después del informe
 
-4. **Entregar** las observaciones como archivo aparte.
-
-## Qué hace la ruta y qué no
-
-- Hace: extracción limpia, espacios dobles y palabras repetidas, paréntesis sin equilibrio, referencias internas (tablas, figuras, anexos, capítulos y ecuaciones) que se mencionan y no aparecen definidas, y concordancia entre citas y lista de referencias.
-- No hace: juicio de contenido, verificación de que una fuente sostenga la afirmación, ni revisión de cifras de modelos. Esas partes quedan en los skills de la sección 3.
-
-## Requisitos
-
-- Python 3 (sin dependencias externas).
-- El texto debe tener un encabezado "Referencias" o "Bibliografía" para la concordancia. Si no lo tiene, el informe lo indica y el resto se genera igual.
+- Etapa 1: recalcular cada cifra marcada y anotar el resultado.
+- Etapa 2: redactar las observaciones de fondo con `revision-documento-academico`.
+- Etapa 3 y 4: corregir según `formato-apa7` y la concordancia.
+- Entregar las observaciones como archivo aparte.
 
 ## Límites
 
-- El chequeo de espacios y palabras repetidas puede marcar casos válidos. Revisar cada fragmento antes de corregir.
-- Los autores institucionales y los apellidos compuestos pueden requerir revisión manual en la concordancia.
+- El script lista las cifras para recalcular; no valida fórmulas por sí solo.
+- El fondo (si una conclusión se sostiene) requiere lectura humana.
+- La concordancia es heurística por autor y año.
