@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0a14">
+<title>Pareja Picante</title>
+<style>
+  :root {
+    --bg: #1a0a14;
+    --card: #2a1222;
+    --accent: #ff3d7f;
+    --accent2: #ff8a5b;
+    --text: #fff1f5;
+    --muted: #c9a3b5;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: radial-gradient(circle at top, #3a0f2a 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  body { padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); }
+  .wrap { max-width: 420px; margin: 0 auto; padding: 24px 0 40px; }
+  h1 { font-size: 30px; margin: 8px 0 4px; text-align: center; letter-spacing: .5px; }
+  .sub { text-align: center; color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  .panel {
+    background: var(--card); border-radius: var(--radius);
+    padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  input {
+    width: 100%; padding: 14px; font-size: 17px; border-radius: 12px;
+    border: 1px solid #4a2a3d; background: #1f0c18; color: var(--text); outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  input.code { text-transform: uppercase; letter-spacing: 4px; text-align: center; font-weight: 700; }
+  button {
+    width: 100%; padding: 15px; font-size: 17px; font-weight: 700; border: 0;
+    border-radius: 14px; color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 6px 16px rgba(255,61,127,.35);
+    transition: transform .08s ease, opacity .2s;
+  }
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.ghost {
+    background: transparent; box-shadow: none; border: 1px solid #5a3045; color: var(--muted);
+  }
+  button.small { width: auto; padding: 9px 14px; font-size: 14px; border-radius: 10px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    flex: 1; min-width: 90px; padding: 10px 8px; text-align: center; border-radius: 999px;
+    border: 1px solid #5a3045; color: var(--muted); font-size: 14px; background: transparent;
+    box-shadow: none; width: auto;
+  }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .code-pill {
+    font-weight: 800; letter-spacing: 3px; background: #1f0c18; padding: 6px 12px;
+    border-radius: 999px; font-size: 15px; border: 1px dashed #6a3a55;
+  }
+  .players { display: flex; gap: 8px; margin: 10px 0 0; }
+  .pl {
+    flex: 1; padding: 10px; border-radius: 12px; background: #1f0c18;
+    text-align: center; font-size: 14px; color: var(--muted); border: 2px solid transparent;
+  }
+  .pl.turn { border-color: var(--accent); color: var(--text); font-weight: 700; }
+  .turn-msg { text-align: center; font-size: 16px; margin: 6px 0 2px; }
+  .card-box {
+    text-align: center; padding: 26px 18px; border-radius: var(--radius);
+    background: linear-gradient(160deg, #4a1638, #2a1222);
+    border: 1px solid #6a2a4f; min-height: 150px; display: flex; flex-direction: column;
+    justify-content: center; gap: 10px;
+  }
+  .tag {
+    display: inline-block; align-self: center; font-size: 12px; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
+    background: var(--accent2); color: #2a0d1c;
+  }
+  .card-text { font-size: 21px; line-height: 1.35; font-weight: 600; }
+  .actions { display: grid; gap: 10px; margin-top: 14px; }
+  .hist { font-size: 14px; color: var(--muted); }
+  .hist div { padding: 8px 0; border-bottom: 1px solid #3a1c2e; }
+  .err { color: #ff8fb0; text-align: center; font-size: 14px; min-height: 18px; margin: 8px 0 0; }
+  .hidden { display: none !important; }
+  .foot { text-align: center; color: #7d5a6d; font-size: 12px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PANTALLA DE ENTRADA -->
+  <section id="entry">
+    <h1>Pareja Picante 🔥</h1>
+    <p class="sub">Verdad o reto para dos celulares. Solo para mayores de 18 años.</p>
+
+    <div class="panel">
+      <label for="name">Tu nombre</label>
+      <input id="name" maxlength="20" placeholder="Cómo te llama tu pareja" autocomplete="off">
+    </div>
+
+    <div class="panel">
+      <label>Intensidad inicial</label>
+      <div class="chips" id="entryLevels"></div>
+      <div style="margin-top:14px">
+        <button id="btnCreate">Crear sala</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <label for="code">¿Tu pareja ya creó la sala? Escribe el código</label>
+      <input id="code" class="code" maxlength="6" placeholder="ABC123" autocomplete="off">
+      <div style="margin-top:12px">
+        <button id="btnJoin" class="ghost">Unirme</button>
+      </div>
+    </div>
+    <p class="err" id="entryErr"></p>
+  </section>
+
+  <!-- PANTALLA DE JUEGO -->
+  <section id="game" class="hidden">
+    <div class="hdr">
+      <div class="code-pill" id="codePill">------</div>
+      <button class="small ghost" id="btnShare">Compartir</button>
+    </div>
+
+    <div class="panel">
+      <label>Intensidad</label>
+      <div class="chips" id="levels"></div>
+      <div class="players" id="players"></div>
+    </div>
+
+    <div class="panel" id="waitPanel">
+      <p class="turn-msg">Esperando a tu pareja… comparte el código <b id="waitCode"></b></p>
+    </div>
+
+    <div class="panel hidden" id="playPanel">
+      <p class="turn-msg" id="turnMsg"></p>
+
+      <div class="card-box" id="cardBox">
+        <span class="tag" id="cardTag"></span>
+        <div class="card-text" id="cardText"></div>
+      </div>
+
+      <div class="actions" id="actions"></div>
+      <p class="err" id="gameErr"></p>
+    </div>
+
+    <div class="panel hist" id="histPanel">
+      <label>Últimos retos</label>
+      <div id="history"></div>
+    </div>
+  </section>
+
+  <p class="foot">Tu sesión se guarda en este celular. Sala válida por 6 horas.</p>
+</div>
+
+<script>
+(() => {
+  const API = '/api';
+  const LEVELS = [
+    { id: 'suave', label: 'Suave' },
+    { id: 'picante', label: 'Picante' },
+    { id: 'muy_picante', label: 'Muy picante' },
+  ];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  let session = JSON.parse(localStorage.getItem('pp-session') || 'null'); // { code, playerId }
+  let state = null;
+  let pollTimer = null;
+  let selectedLevel = 'picante';
+
+  async function api(method, path, body) {
+    let res;
+    try {
+      res = await fetch(API + path, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch {
+      throw new Error('No se pudo conectar con el servidor. Revisa que esté encendido y que abriste la dirección correcta.');
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `El servidor respondió con error ${res.status}. Abre la página desde la dirección que muestra el servidor, no desde un archivo.`);
+    }
+    return data;
+  }
+
+  function renderLevelChips(container, active, onPick) {
+    container.innerHTML = LEVELS.map((l) =>
+      `<button class="chip ${l.id === active ? 'on' : ''}" data-id="${l.id}">${l.label}</button>`
+    ).join('');
+    container.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => onPick(b.dataset.id)));
+  }
+
+  function renderEntry() {
+    renderLevelChips($('entryLevels'), selectedLevel, (id) => { selectedLevel = id; renderEntry(); });
+  }
+
+  function saveSession(code, playerId) {
+    session = { code, playerId };
+    localStorage.setItem('pp-session', JSON.stringify(session));
+  }
+
+  function clearSession() {
+    session = null;
+    localStorage.removeItem('pp-session');
+    state = null;
+    stopPolling();
+    $('game').classList.add('hidden');
+    $('entry').classList.remove('hidden');
+  }
+
+  function startGame(code, playerId, initialState) {
+    saveSession(code, playerId);
+    $('entry').classList.add('hidden');
+    $('game').classList.remove('hidden');
+    render(initialState);
+    stopPolling();
+    pollTimer = setInterval(refresh, 1500);
+  }
+
+  function stopPolling() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = null;
+  }
+
+  async function refresh() {
+    if (!session) return;
+    try {
+      const s = await api('GET', `/rooms/${session.code}?player=${session.playerId}`);
+      render(s);
+    } catch (e) {
+      if (/no existe|no válido/i.test(e.message)) {
+        alert('La sala ya no está disponible.');
+        clearSession();
+      }
+    }
+  }
+
+  function render(s) {
+    state = s;
+    $('codePill').textContent = s.code;
+    $('waitCode').textContent = s.code;
+
+    renderLevelChips($('levels'), s.level, async (id) => {
+      try {
+        const next = await api('POST', `/rooms/${s.code}/level`, { playerId: session.playerId, level: id });
+        render(next);
+      } catch (e) { setGameErr(e.message); }
+    });
+
+    $('players').innerHTML = s.players.map((p) =>
+      `<div class="pl ${p.id === s.turnPlayerId ? 'turn' : ''}">${esc(p.name)}${p.id === s.you ? ' (tú)' : ''}</div>`
+    ).join('') + (s.players.length < 2 ? `<div class="pl">Libre</div>` : '');
+
+    $('waitPanel').classList.toggle('hidden', s.started);
+    $('playPanel').classList.toggle('hidden', !s.started);
+    if (!s.started) return;
+
+    const myTurn = s.turnPlayerId === s.you;
+    const turnName = esc(s.turnPlayerName || '');
+    $('turnMsg').innerHTML = myTurn
+      ? '<b>Es tu turno.</b> Elige verdad o reto.'
+      : `Turno de <b>${turnName}</b>.`;
+
+    if (s.card) {
+      $('cardBox').classList.remove('hidden');
+      $('cardTag').textContent = s.card.type === 'verdad' ? 'Verdad' : 'Reto';
+      $('cardText').textContent = s.card.text;
+      $('actions').innerHTML = myTurn
+        ? `<button id="btnDone">¡Listo!</button>
+           <button id="btnPass" class="ghost" ${s.passesLeft <= 0 ? 'disabled' : ''}>Paso (${s.passesLeft} ${s.passesLeft === 1 ? 'disponible' : 'disponibles'})</button>`
+        : `<p class="turn-msg">${turnName} está respondiendo…</p>`;
+      if (myTurn) {
+        $('btnDone').onclick = () => act('done');
+        $('btnPass').onclick = () => act('pass');
+      }
+    } else {
+      $('cardBox').classList.add('hidden');
+      $('cardTag').textContent = '';
+      $('cardText').textContent = '';
+      $('actions').innerHTML = myTurn
+        ? `<div class="row">
+             <button id="btnVerdad">Verdad</button>
+             <button id="btnReto">Reto</button>
+           </div>`
+        : `<p class="turn-msg" style="color:var(--muted)">Esperando a que ${turnName} elija…</p>`;
+      if (myTurn) {
+        $('btnVerdad').onclick = () => act('choose', { type: 'verdad' });
+        $('btnReto').onclick = () => act('choose', { type: 'reto' });
+      }
+    }
+
+    $('history').innerHTML = s.history.length
+      ? s.history.map((h) =>
+          `<div><b>${esc(h.player)}</b> · ${h.type === 'verdad' ? 'Verdad' : 'Reto'} · ${h.result}<br>${esc(h.text)}</div>`
+        ).join('')
+      : '<div>Aún no hay historial.</div>';
+  }
+
+  function setGameErr(msg) { $('gameErr').textContent = msg || ''; }
+
+  async function act(action, extra = {}) {
+    setGameErr('');
+    try {
+      const s = await api('POST', `/rooms/${session.code}/${action}`, { playerId: session.playerId, ...extra });
+      render(s);
+    } catch (e) { setGameErr(e.message); }
+  }
+
+  $('btnCreate').onclick = async () => {
+    const name = $('name').value.trim();
+    $('entryErr').textContent = '';
+    try {
+      const r = await api('POST', '/rooms', { name, level: selectedLevel });
+      startGame(r.code, r.playerId, r.state);
+    } catch (e) { $('entryErr').textContent = e.message; }
+  };
+
+  $('btnJoin').onclick = async () => {
+    const name = $('name').value.trim();
+    const code = $('code').value.trim().toUpperCase();
+    $('entryErr').textContent = '';
+    if (!code) { $('entryErr').textContent = 'Escribe el código de la sala.'; return; }
+    try {
+      const r = await api('POST', `/rooms/${code}/join`, { name });
+      startGame(code, r.playerId, r.state);
+    } catch (e) { $('entryErr').textContent = e.message; }
+  };
+
+  $('btnShare').onclick = async () => {
+    const text = `Únete a mi sala de Pareja Picante con el código ${session.code}`;
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Pareja Picante', text, url: location.href }); } catch {}
+    } else {
+      try { await navigator.clipboard.writeText(`${text} → ${location.href}`); alert('Copiado'); } catch {}
+    }
+  };
+
+  renderEntry();
+  if (session) {
+    // Reconecta a la sala guardada
+    api('GET', `/rooms/${session.code}?player=${session.playerId}`)
+      .then((s) => startGame(session.code, session.playerId, s))
+      .catch(() => clearSession());
+  }
+})();
+</script>
+</body>
+</html>

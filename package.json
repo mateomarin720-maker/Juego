@@ -1,0 +1,13 @@
+{
+  "name": "pareja-picante",
+  "version": "1.0.0",
+  "description": "Verdad o reto para parejas en dos celulares",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
