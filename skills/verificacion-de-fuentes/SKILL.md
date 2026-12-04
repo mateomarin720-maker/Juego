@@ -5,7 +5,7 @@ description: Verificar las citas de un documento académico a nivel de afirmaci�
 
 # Verificación de fuentes
 
-Combina ideas de Galaxy-Dawn (MIT: verificar al citar, no confiar en un solo buscador), de amatray (sin licencia publicada; ideas reescritas: clasificación de afirmaciones, veredictos y regla conservadora) y de Fuente: ver `../NOTICE.md`.
+Combina ideas de Galaxy-Dawn (MIT: verificar al citar, no confiar en un solo buscador), de amatray (sin licencia publicada; ideas reescritas: clasificación de afirmaciones, veredictos y regla conservadora) Ver `../NOTICE.md`.
 
 ## 1. Clasificar cada par afirmación-cita
 
