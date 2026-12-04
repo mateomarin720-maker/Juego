@@ -1,5 +1,7 @@
 # Skills reutilizables
 
+**Punto de entrada:** para revisar un documento, empieza por `ruta-revision/`. Ejecuta `ruta-revision/scripts/ruta.py` y sigue el orden que indica `ruta-revision/SKILL.md`. Los demás skills se usan después.
+
 Patrones y herramientas de trabajo reutilizables. No forman parte de ninguna aplicación: no se importan desde código ni se despliegan.
 
 Cada subcarpeta tiene un `SKILL.md` con el frontmatter `name` y `description`, y el procedimiento. Las fuentes y licencias de las ideas tomadas están en `NOTICE.md`.
@@ -14,6 +16,7 @@ Cada subcarpeta tiene un `SKILL.md` con el frontmatter `name` y `description`, y
 | `chequeo-consistencia-modelo` | Verificar un modelo en etapas: parámetros, relaciones, identidades, signos, sensibilidad. |
 | `extraccion-texto-docx` | Extraer texto limpio de un `.docx`. |
 | `extraccion-texto-pdf` | Extraer texto de un PDF por partes, con pdftotext cuando está disponible. |
+| `ruta-revision` | **Ruta única**: extrae, chequea y entrega un informe en Markdown y HTML. Empieza aquí. |
 | `lit-review-economia` | Estructurar una revisión de literatura: búsqueda, resúmenes, síntesis y vacíos. |
 | `formato-apa7` | Revisar y corregir citas y referencias en APA 7 (texto, lista, DOI, casos especiales). |
 | `concordancia-bibliografia` | Comparar citas del texto con la lista de referencias (faltantes, huérfanas, años distintos) con un script. |
