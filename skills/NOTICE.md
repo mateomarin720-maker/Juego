@@ -9,6 +9,8 @@ Los skills de esta carpeta combinan ideas de los repositorios públicos listados
 | github.com/meleantonio/awesome-econ-ai-stuff (lit-review-assistant) | Awesome Econ AI Community | CC0 1.0 (dominio público) | Plantilla de estrategia de búsqueda y resumen por artículo |
 | github.com/amatray/claude-skills-public (lit-review-verify, solving-model) | Adrien Matray y colaboradores | Sin licencia publicada | Solo ideas: clasificación de afirmaciones (hallazgo, dato, método, general), veredictos y regla conservadora para MISMATCH; etapas con puntos de control para modelos. Texto redactado de nuevo |
 | github.com/Imbad0202/academic-research-skills | Cheng-I Wu | CC BY-NC 4.0 | Solo idea de revisión por etapas. No se copió texto, por la restricción no comercial |
+| github.com/romanmesicek/agent-skills (apa-style-citation) | romanmesicek | MIT | Reglas de APA 7: citas en el texto, lista de referencias, DOI y casos especiales. Reescrito y reducido en `formato-apa7` |
+| github.com/pedrohcgs/claude-code-my-workflow (validate-bib) | pedrohcgs | MIT | Validación de citas frente a la bibliografía, detección de duplicados y validación de DOI. Adaptado a texto plano en `concordancia-bibliografia`; el script es nuevo |
 
 ## Uso
 

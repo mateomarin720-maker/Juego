@@ -15,6 +15,8 @@ Cada subcarpeta tiene un `SKILL.md` con el frontmatter `name` y `description`, y
 | `extraccion-texto-docx` | Extraer texto limpio de un `.docx`. |
 | `extraccion-texto-pdf` | Extraer texto de un PDF por partes, con pdftotext cuando está disponible. |
 | `lit-review-economia` | Estructurar una revisión de literatura: búsqueda, resúmenes, síntesis y vacíos. |
+| `formato-apa7` | Revisar y corregir citas y referencias en APA 7 (texto, lista, DOI, casos especiales). |
+| `concordancia-bibliografia` | Comparar citas del texto con la lista de referencias (faltantes, huérfanas, años distintos) con un script. |
 
 ## Convenciones
 
