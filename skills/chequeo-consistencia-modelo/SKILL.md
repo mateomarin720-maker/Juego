@@ -7,6 +7,16 @@ description: Verificar un modelo económico o numérico en etapas con puntos de 
 
 Inspirado en el flujo por etapas con puntos de control de amatray (sin licencia publicada; redactado de nuevo). Ver `../NOTICE.md`.
 
+## Validación automática de fórmulas
+
+Para comprobar si las fórmulas declaradas reproducen las cifras reportadas, usar `scripts/validar_formulas.py` con una especificación JSON (constantes, escenarios, cálculos con su cifra reportada y tolerancia, identidades). Ejemplo de uso:
+
+```bash
+python3 -I skills/chequeo-consistencia-modelo/scripts/validar_formulas.py especificacion.json > validacion.md
+```
+
+El script no valida el modelo: solo indica si cada fórmula declarada reproduce la cifra reportada.
+
 ## Etapas
 
 Cada etapa termina con una nota de lo verificado. No avanzar a la siguiente con errores abiertos sin anotarlos.
