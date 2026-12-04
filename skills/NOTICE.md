@@ -16,3 +16,4 @@ Los skills de esta carpeta combinan ideas de los repositorios públicos listados
 
 - Revisar cada skill antes de compartirlo fuera del repositorio.
 - Si se reutiliza texto literal de una fuente con licencia MIT, conservar su aviso de copyright en este archivo.
+| github.com/Graphify-Labs/graphify (skill graphify) | Safi Shamsi y colaboradores de Graphify | Apache 2.0 | No se copió código ni el SKILL. El skill `grafo-conocimiento` describe cuándo y cómo usar la herramienta instalada desde PyPI (`graphifyy`) |
