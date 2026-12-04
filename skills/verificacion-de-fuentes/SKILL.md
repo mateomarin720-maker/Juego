@@ -1,39 +1,56 @@
 ---
 name: verificacion-de-fuentes
-description: Comprobar las citas de un documento académico o técnico: que la fuente existe, que dice lo que se le atribuye, que aparece en la bibliografía y que la bibliografía no tiene entradas huérfanas. Usar cuando haya que contrastar referencias o validar una bibliografía.
+description: Verificar las citas de un documento académico a nivel de afirmación: que la fuente existe, que la afirmación que se le atribuye está respaldada, que la cita está en la bibliografía y viceversa. Usar cuando haya que contrastar referencias, validar una bibliografía o revisar si una cita sostiene lo que dice el texto.
 ---
 
 # Verificación de fuentes
 
-## Herramientas
+Combina ideas de Galaxy-Dawn (MIT: verificar al citar, no confiar en un solo buscador), de amatray (sin licencia publicada; ideas reescritas: clasificación de afirmaciones, veredictos y regla conservadora) y de Fuente: ver `../NOTICE.md`.
 
-- Búsqueda web para confirmar existencia, autores, año y publicación (repositorios de working papers, revistas, sitios oficiales de bancos centrales u organismos).
-- Lectura del texto del documento para extraer todas las citas en el texto.
+## 1. Clasificar cada par afirmación-cita
 
-## Procedimiento
+| Tipo | Qué es | Exigencia |
+|---|---|---|
+| Hallazgo | Atribuye un resultado, dirección o magnitud a la fuente | Estricta: la dirección, el mecanismo y el contexto deben coincidir |
+| Dato | Atribuye una cifra o hecho a la fuente | Media: consistencia con la fuente; no exigir el número exacto si no aparece en el resumen |
+| Método | Cita la fuente por su metodología | Baja: solo marcar si hay incoherencia clara |
+| General | Referencia a una literatura o idea amplia | Laxa: marcar solo si la fuente trata otro tema |
 
-1. **Listar las citas en el texto** (autor, año) y las entradas de la bibliografía.
-2. **Cruzar ambas listas:**
-   - Citada en el texto y ausente en la bibliografía.
-   - En la bibliografía y nunca citada.
-   - Diferencias de año, autor o título entre texto y bibliografía.
-3. **Verificar cada fuente clave.** Priorizar las que sostienen argumentos centrales, datos o parámetros. Para cada una:
-   - Confirmar que existe y que los autores coinciden.
-   - Confirmar la versión (working paper, versión publicada o revisión).
-   - Comparar la afirmación del documento con el resumen o los hallazgos reales.
-   - Clasificar: confirmada, confirmada con matices, mal ajustada, no encontrada.
-4. **Revisar fuentes institucionales** (organismos, bancos centrales, reguladores) para cifras. Preferir el documento original sobre notas de prensa.
-5. **No inventar.** Si no se encuentra una fuente, decirlo. Nunca completar un DOI, año o título de memoria.
+## 2. Obtener los metadatos
 
-## Criterios
+- Buscar la fuente por título y primer autor. Confirmar año, revista o serie y, si existe, el DOI.
+- Para DOI, consultar un registro público como Crossref o el sitio de la revista. Para working papers, usar el repositorio oficial (NBER, IMF, BIS, bancos centrales).
+- Un buscador de citas no reemplaza la fuente. Si no se encuentra, decirlo; no completar el DOI ni el año de memoria.
+- Verificar la versión: working paper, versión publicada y revisiones pueden tener autores, títulos o años distintos.
 
-- Una cita está **bien ajustada** cuando el documento describe el hallazgo o argumento de la fuente sin invertir su signo ni generalizarlo más allá de lo que la fuente sostiene.
-- Una cita está **mal ajustada** cuando el tema de la fuente no coincide con el uso que se le da.
-- Verificar también las citas de contexto que sostienen una afirmación empírica sobre un país o sector.
+## 3. Verificar la afirmación
+
+- Leer el resumen y, para los hallazgos importantes, la sección de resultados o conclusiones.
+- Comparar la dirección del efecto. Un hallazgo que va en sentido contrario es un problema grave.
+- Revisar si el texto generaliza más de lo que la fuente sostiene (país, periodo, tipo de diseño).
+
+## 4. Veredicto
+
+| Veredicto | Significado |
+|---|---|
+| Respaldada | La fuente sostiene la afirmación |
+| Parcial | Relacionada, pero la afirmación exagera, reduce o simplifica el resultado |
+| Contradicha | La fuente contradice la afirmación |
+| Incierta | No se puede decidir con el resumen; pedir la lectura completa |
+| No verificable | No se encontró la fuente |
+
+Regla conservadora: usar "contradicha" solo cuando el resumen o el texto de la fuente lo muestre con claridad. Los resúmenes no cuentan todo el argumento del paper.
+
+## 5. Revisar la bibliografía
+
+- Citadas en el texto y ausentes en la bibliografía.
+- En la bibliografía y nunca citadas.
+- Diferencias de año, autor o título entre texto y bibliografía.
+- Fuentes no académicas (páginas corporativas, divulgación) usadas como respaldo de afirmaciones técnicas.
 
 ## Errores frecuentes
 
 - Confiar en el resumen de un buscador sin abrir la fuente cuando la afirmación es importante.
-- Aceptar una versión antigua de un trabajo que luego cambió de título o de autores.
-- Pasar por alto entradas de bibliografía que no se citan en el texto.
-- Olvidar que un documento institucional puede tener versiones distintas (borrador, versión final, nota técnica).
+- Aceptar una versión antigua que cambió de título o de autores.
+- Dejar pasar entradas de bibliografía sin uso en el texto.
+- Olvidar que una nota técnica institucional puede tener versiones distintas.

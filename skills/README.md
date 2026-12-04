@@ -1,24 +1,24 @@
 # Skills reutilizables
 
-Esta carpeta guarda patrones de trabajo y herramientas reutilizables. No forma parte de la aplicación Pareja Picante: no se importa desde `server.js` ni desde `public/`.
+Patrones y herramientas de trabajo reutilizables. No forman parte de ninguna aplicación: no se importan desde código ni se despliegan.
 
-Cada subcarpeta contiene un `SKILL.md` con:
-
-- Cuándo usar el skill (`description` en el frontmatter).
-- Pasos del procedimiento.
-- Criterios de calidad y errores frecuentes.
+Cada subcarpeta tiene un `SKILL.md` con el frontmatter `name` y `description`, y el procedimiento. Las fuentes y licencias de las ideas tomadas están en `NOTICE.md`.
 
 ## Índice
 
 | Skill | Para qué sirve |
 |---|---|
-| `revision-documento-academico` | Revisar un borrador académico (tesis, anteproyecto, artículo) y producir observaciones priorizadas. |
-| `verificacion-de-fuentes` | Comprobar que cada cita existe, respalda la afirmación que se le atribuye y está en la bibliografía. |
-| `chequeo-consistencia-modelo` | Recalcular las cifras de un modelo con los parámetros reportados y detectar incoherencias. |
-| `extraccion-texto-docx` | Extraer el texto limpio de un `.docx` sin el ruido de campos de tabla de contenidos. |
+| `revision-documento-academico` | Revisar un borrador en dos niveles (mecánico y completo), con observaciones priorizadas y ancladas al texto. |
+| `chequeo-mecanico-texto` | Revisión rápida de ortografía, consistencia de cifras, referencias cruzadas y afirmaciones sin sustento. |
+| `verificacion-de-fuentes` | Verificar cada cita a nivel de afirmación, con veredictos y revisión de bibliografía. |
+| `chequeo-consistencia-modelo` | Verificar un modelo en etapas: parámetros, relaciones, identidades, signos, sensibilidad. |
+| `extraccion-texto-docx` | Extraer texto limpio de un `.docx`. |
+| `extraccion-texto-pdf` | Extraer texto de un PDF por partes, con pdftotext cuando está disponible. |
+| `lit-review-economia` | Estructurar una revisión de literatura: búsqueda, resúmenes, síntesis y vacíos. |
 
 ## Convenciones
 
-- Los skills describen procedimientos, no contienen datos de un trabajo concreto.
-- Los resultados de cada revisión se entregan como archivo aparte, no se guardan aquí.
+- Los skills describen procedimientos; no contienen datos de ningún trabajo concreto.
+- Los resultados de cada revisión se entregan como archivo aparte; no se guardan aquí.
 - Si un skill depende de una herramienta externa, indicarla al inicio del `SKILL.md`.
+- Al reutilizar texto de una fuente con licencia, conservar el aviso en `NOTICE.md`.
